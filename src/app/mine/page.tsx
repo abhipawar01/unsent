@@ -45,16 +45,17 @@ export default function MinePage() {
     );
 
   return (
-    <div className="flex flex-col gap-6 pb-8 pt-2">
+    <div className="mx-auto flex w-full max-w-md flex-col gap-6 pb-8 pt-2 lg:max-w-5xl lg:pt-6">
       <div>
-        <h1 className="font-hand text-3xl font-bold text-ink">your unsent.</h1>
+        <h1 className="font-hand text-3xl font-bold text-ink lg:text-5xl">your unsent.</h1>
         <p className="mt-1 text-xs text-faint">
           kept only on this device. no account.{offline ? " couldn't refresh right now." : ""}
         </p>
       </div>
 
+      <div className="flex flex-col gap-6 lg:block lg:columns-2 lg:gap-12">
       {list.map((m) => (
-        <section key={m.id} className="flex flex-col gap-3">
+        <section key={m.id} className="flex flex-col gap-3 lg:mb-12 lg:break-inside-avoid lg:pt-3">
           <Letter
             tilt={list.indexOf(m) % 2 ? "r" : "l"}
             to={m.to}
@@ -89,7 +90,9 @@ export default function MinePage() {
         </section>
       ))}
 
-      <Link href="/write" className={`${btn} self-center`}>
+      </div>
+
+      <Link href="/write" className={`${btn} self-center lg:mt-4`}>
         write another
       </Link>
     </div>

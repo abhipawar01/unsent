@@ -72,7 +72,8 @@ const SAFE_WORDS = new Set(
     "love lover crush first last future past younger older little big self me myself you someone " +
     "teacher coach boss coworker colleague roommate neighbor neighbour stranger everyone nobody " +
     "childhood high school college team dog cat pet family parents in law step half former late " +
-    "who whoever person guy girl boy man woman one that this from"
+    "who whoever person guy girl boy man woman one that this from " +
+    "i i'm lost miss missed loved love left never met got away still used old new dear sweet"
   ).split(" "),
 );
 

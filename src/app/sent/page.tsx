@@ -9,10 +9,10 @@ export default function SentPage() {
   return (
     <div className="m-auto flex w-full flex-col items-center pb-10 text-center">
       <div className="flex h-36 w-full items-start justify-center pt-4">
-        <Envelope className="flyaway w-44" />
+        <Envelope className="flyaway w-44 lg:w-60" />
       </div>
 
-      <p className="rise relative font-hand text-6xl font-bold text-ink" style={{ animationDelay: "0.5s" }}>
+      <p className="rise relative font-hand text-6xl font-bold text-ink lg:text-8xl" style={{ animationDelay: "0.5s" }}>
         sent.
         <Scribble className="absolute -bottom-1 left-0 h-3 w-full" />
       </p>

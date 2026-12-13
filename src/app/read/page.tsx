@@ -84,26 +84,31 @@ export default function ReadPage() {
   }
 
   return (
-    <div className="flex flex-col gap-8 pb-8 pt-2">
-      <p className="text-center font-hand text-lg text-pencil">only you will ever read this.</p>
+    <div className="mx-auto flex w-full max-w-md flex-col gap-8 pb-8 pt-2 lg:grid lg:max-w-5xl lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-16 lg:pt-6">
+      <div className="flex flex-col gap-8 lg:gap-6">
+      <p className="text-center font-hand text-lg text-pencil lg:text-left lg:text-xl">only you will ever read this.</p>
       <Letter
         to={m.to}
         body={m.body}
         meta={where ? `from somewhere in ${where}` : "from somewhere"}
         footer={<ReportButton type="message" id={m.id} onDone={() => setTimeout(claim, 900)} />}
       />
+      </div>
 
       <form
-        className="rise flex flex-col gap-3"
+        className="rise flex flex-col gap-3 lg:sticky lg:top-8 lg:mt-14"
         style={{ animationDelay: "0.25s" }}
         onSubmit={(e) => {
           e.preventDefault();
           if (!sending && reply.trim() && !tooLong) send();
         }}
       >
-        <label htmlFor="reply" className="font-hand text-2xl font-bold text-ink">
+        <label htmlFor="reply" className="font-hand text-2xl font-bold text-ink lg:text-3xl">
           leave them one kind line.
         </label>
+        <p className="-mt-2 hidden text-sm text-pencil lg:block">
+          they&apos;ll see it on their page. it might be the only reply this message ever gets.
+        </p>
         <div className="sheet pb-1 pl-12 pr-5 pt-4 transition focus-within:border-faint" style={{ ["--rule-offset" as string]: "1rem" }}>
           <textarea
             id="reply"

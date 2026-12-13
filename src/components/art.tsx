@@ -82,3 +82,24 @@ export function Mark({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/** a paper plane looping in on a dashed trail (desktop decoration) */
+export function PaperPlane({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 220 120" className={className} aria-hidden fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path
+        className="draw"
+        style={{ ["--len" as string]: 320 }}
+        d="M6 104 C 40 96, 58 60, 40 48 C 24 38, 14 64, 38 70 C 70 78, 110 50, 150 40"
+        stroke="#a39b90"
+        strokeWidth="2"
+        strokeDasharray="5 7"
+      />
+      <g transform="translate(150 22) rotate(-8)">
+        <path d="M0 18 L62 0 L26 34 Z" fill="#fffefa" stroke="#1f1d1a" strokeWidth="2.2" />
+        <path d="M62 0 L20 22 L26 34" stroke="#1f1d1a" strokeWidth="2" />
+        <path d="M20 22 L18 30" stroke="#cf4a3c" strokeWidth="2" />
+      </g>
+    </svg>
+  );
+}

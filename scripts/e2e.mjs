@@ -1,10 +1,18 @@
 // end-to-end check of the api flow against a running deployment.
-// usage: node scripts/e2e.mjs <base-url> [--rate-limit]
+// usage: node scripts/e2e.mjs <base-url> --test-db-only [--rate-limit]
 // protected previews: run with VERCEL_OIDC_TOKEN in env (e.g. node --env-file=.env.local ...).
 import { randomUUID } from "node:crypto";
 
 const base = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
 const testRateLimit = process.argv.includes("--rate-limit");
+
+// this script claims and REPORTS (hides) whatever is in the queue so its counts are predictable.
+// never point it at a database real people are writing to.
+if (!process.argv.includes("--test-db-only")) {
+  console.error("refusing to run: this hides every open message in the queue.
+only run it against a throwaway database, with --test-db-only.");
+  process.exit(2);
+}
 const protect = process.env.VERCEL_OIDC_TOKEN && !base.includes("localhost")
   ? { "x-vercel-trusted-oidc-idp-token": process.env.VERCEL_OIDC_TOKEN }
   : {};

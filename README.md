@@ -30,11 +30,11 @@ vercel env pull .env.local --yes
 npx drizzle-kit push           # sync schema
 npm run dev
 node scripts/moderation-check.ts                      # filter sanity
-node scripts/e2e.mjs http://localhost:3000 [--rate-limit]
-node --env-file=.env.local scripts/e2e.mjs <preview-url>   # protected previews via OIDC header
+node scripts/e2e.mjs http://localhost:3000 --test-db-only [--rate-limit]   # throwaway db only!
+node --env-file=.env.local scripts/e2e.mjs <preview-url> --test-db-only
 ```
 
-note: e2e writes test rows; clear them afterwards if run against production.
+note: e2e claims and hides every open message. never run it against the live database.
 
 ## the airmail map
 

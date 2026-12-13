@@ -46,14 +46,29 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${newsreader.variable} ${kalam.variable} ${inter.variable} h-full antialiased`}>
       <body className="min-h-full font-sans">
-        <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6">
-          <header className="flex items-center justify-between py-5">
+        <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6 lg:max-w-6xl lg:px-10">
+          <header className="flex items-center justify-between py-5 lg:py-7">
             <Link href="/" className="flex items-center gap-2 text-ink">
               <Mark className="h-5 w-7" />
               <span className="font-hand text-2xl font-bold leading-none">unsent</span>
             </Link>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 lg:gap-7">
               <HeaderCount />
+              <nav className="hidden items-center gap-7 lg:flex">
+                {[
+                  ["/read", "read one"],
+                  ["/write", "write yours"],
+                  ["/map", "the map"],
+                ].map(([href, label]) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    className="font-hand text-lg text-pencil underline decoration-transparent decoration-2 underline-offset-4 transition hover:text-ink hover:decoration-post"
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </nav>
               <Link
                 href="/mine"
                 className="font-hand text-lg text-pencil underline decoration-rule decoration-2 underline-offset-4 hover:text-ink hover:decoration-post"
