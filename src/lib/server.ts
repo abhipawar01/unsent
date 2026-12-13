@@ -2,6 +2,8 @@ import "server-only";
 import { createHash } from "node:crypto";
 import { sql } from "@/db";
 
+// the repo is public, so a real deployment must bring its own secret salt
+if (process.env.VERCEL_ENV && !process.env.HASH_SALT) throw new Error("HASH_SALT is not set");
 const SALT = process.env.HASH_SALT ?? "unsent-dev-salt";
 
 export function hash(value: string): string {
