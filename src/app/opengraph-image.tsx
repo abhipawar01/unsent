@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogCard({ label: "unsent", line: "someone left a message they never sent. tap to read." });
+  return ogCard({ label: "a message is waiting for you", line: "someone left a message they never sent. tap to read." });
 }

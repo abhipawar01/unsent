@@ -1,11 +1,13 @@
 // end-to-end check of the api flow against a running deployment.
 // usage: node scripts/e2e.mjs <base-url> [--rate-limit]
-// set VERCEL_BYPASS to a protection-bypass secret to hit protected previews.
+// protected previews: run with VERCEL_OIDC_TOKEN in env (e.g. node --env-file=.env.local ...).
 import { randomUUID } from "node:crypto";
 
 const base = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
 const testRateLimit = process.argv.includes("--rate-limit");
-const bypass = process.env.VERCEL_BYPASS;
+const protect = process.env.VERCEL_OIDC_TOKEN && !base.includes("localhost")
+  ? { "x-vercel-trusted-oidc-idp-token": process.env.VERCEL_OIDC_TOKEN }
+  : {};
 const tag = `e2e-${Date.now().toString(36)}`;
 let failures = 0;
 
@@ -15,8 +17,7 @@ function check(name, ok, detail = "") {
 }
 
 async function call(device, path, body, method) {
-  const headers = { "content-type": "application/json", "x-unsent-device": device };
-  if (bypass) headers["x-vercel-protection-bypass"] = bypass;
+  const headers = { "content-type": "application/json", "x-unsent-device": device, ...protect };
   const res = await fetch(base + path, {
     method: method ?? (body ? "POST" : "GET"),
     headers,
@@ -106,11 +107,11 @@ const otherMine = await call(reader, "/api/mine");
 check("others can't see writer's messages", otherMine.data.messages?.length === 0);
 
 // 8. share page + og image
-const share = await fetch(`${base}/s/${r1.data.id}`, { headers: bypass ? { "x-vercel-protection-bypass": bypass } : {} });
+const share = await fetch(`${base}/s/${r1.data.id}`, { headers: protect });
 const shareHtml = await share.text();
 check("share page renders reply", share.status === 200 && shareHtml.includes("you were brave"));
 check("share page hides the message itself", !shareHtml.includes("never called back"));
-const og = await fetch(`${base}/s/${r1.data.id}/opengraph-image`, { headers: bypass ? { "x-vercel-protection-bypass": bypass } : {} });
+const og = await fetch(`${base}/s/${r1.data.id}/opengraph-image`, { headers: protect });
 check("share og image is a png", og.status === 200 && og.headers.get("content-type") === "image/png", og.status);
 
 // 9. reports hide things
@@ -118,7 +119,7 @@ const rep = await call(writer, "/api/report", { type: "reply", id: r1.data.id, r
 check("report reply", rep.status === 200);
 const mineAfter = await call(writer, "/api/mine");
 check("reported reply hidden", mineAfter.data.messages?.find((m) => m.id === m1.data.id)?.reply === null);
-const shareAfter = await fetch(`${base}/s/${r1.data.id}`, { headers: bypass ? { "x-vercel-protection-bypass": bypass } : {} });
+const shareAfter = await fetch(`${base}/s/${r1.data.id}`, { headers: protect });
 check("reported reply's share page 404s", shareAfter.status === 404);
 const m2holder = strangers[claims.findIndex((c) => c.data.message?.id === m2.data.id)];
 const repMsg = await call(m2holder, "/api/report", { type: "message", id: m2.data.id });
