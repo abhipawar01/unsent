@@ -9,8 +9,8 @@ const testRateLimit = process.argv.includes("--rate-limit");
 // this script claims and REPORTS (hides) whatever is in the queue so its counts are predictable.
 // never point it at a database real people are writing to.
 if (!process.argv.includes("--test-db-only")) {
-  console.error("refusing to run: this hides every open message in the queue.
-only run it against a throwaway database, with --test-db-only.");
+  console.error("refusing to run: this hides every open message in the queue.");
+  console.error("only run it against a throwaway database, with --test-db-only.");
   process.exit(2);
 }
 const protect = process.env.VERCEL_OIDC_TOKEN && !base.includes("localhost")
