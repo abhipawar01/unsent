@@ -9,16 +9,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // the old auto-generated address points to the nicer one
+  // every other address points to the real domain
   async redirects() {
-    return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "unsent-virid.vercel.app" }],
-        destination: "https://unsent-notes.vercel.app/:path*",
-        permanent: true,
-      },
-    ];
+    return ["www.unsent.click", "unsent-notes.vercel.app", "unsent-virid.vercel.app"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://unsent.click/:path*",
+      permanent: true,
+    }));
   },
   // the OG image routes read these font files at runtime
   outputFileTracingIncludes: {
