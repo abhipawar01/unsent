@@ -1,5 +1,5 @@
 import { sql } from "@/db";
-import { deviceHash, fail, iso, json, rateLimit, SLOW_DOWN } from "@/lib/server";
+import { country, deviceHash, fail, iso, json, rateLimit, SLOW_DOWN } from "@/lib/server";
 
 type Row = { id: string; body: string; to_label: string | null; country: string | null; created_at: string };
 
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   // atomic: the subselect locks one open row and skips rows another reader is locking,
   // and the update flips it to claimed in the same statement.
   const claimed = (await sql`
-    update messages set status = 'claimed', reader_hash = ${me}, claimed_at = now()
+    update messages set status = 'claimed', reader_hash = ${me}, reader_country = ${country(req)}, claimed_at = now()
     where id = (
       select id from messages
       where status = 'open' and hidden = false and writer_hash <> ${me}

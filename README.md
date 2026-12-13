@@ -35,3 +35,12 @@ node --env-file=.env.local scripts/e2e.mjs <preview-url>   # protected previews 
 ```
 
 note: e2e writes test rows; clear them afterwards if run against production.
+
+## the airmail map
+
+`/map` (and a preview on the landing) draws where letters were written and where strangers read them,
+country-level only. the world outlines are precomputed so no geo library ships at runtime:
+
+```sh
+node scripts/build-geo.mjs   # regenerates src/data/world.json from world-atlas
+```

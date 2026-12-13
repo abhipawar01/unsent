@@ -22,6 +22,8 @@ export const messages = pgTable(
     // open -> claimed (read) -> replied
     status: text("status").notNull().default("open"),
     readerHash: text("reader_hash"),
+    // where it was read, for the airmail map. country only.
+    readerCountry: text("reader_country"),
     claimedAt: timestamp("claimed_at", { withTimezone: true }),
     hidden: boolean("hidden").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
