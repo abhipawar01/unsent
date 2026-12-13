@@ -1,5 +1,5 @@
 import { sql } from "@/db";
-import { deviceHash, fail, json, rateLimit, SLOW_DOWN } from "@/lib/server";
+import { deviceHash, fail, iso, json, rateLimit, SLOW_DOWN } from "@/lib/server";
 
 type Row = {
   id: string;
@@ -35,8 +35,8 @@ export async function GET(req: Request) {
       body: r.body,
       to: r.to_label,
       status: r.hidden ? "hidden" : r.status,
-      createdAt: r.created_at,
-      reply: r.reply_id && !r.hidden ? { id: r.reply_id, body: r.reply_body, createdAt: r.reply_at } : null,
+      createdAt: iso(r.created_at)!,
+      reply: r.reply_id && !r.hidden ? { id: r.reply_id, body: r.reply_body, createdAt: iso(r.reply_at) } : null,
     })),
   });
 }

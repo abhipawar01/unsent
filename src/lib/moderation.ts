@@ -13,11 +13,13 @@ const RULES: { re: RegExp; why: string }[] = [
   { re: /\bhttps?\s*:\s*\/\//i, why: "links aren't allowed" },
   { re: /\bwww\s*\./i, why: "links aren't allowed" },
   {
-    re: new RegExp(`\\b[a-z0-9-]{2,}\\s*(?:\\.|\\(dot\\)|\\[dot\\]|\\sdot\\s)\\s*(?:${TLDS})\\b(?:\\/\\S*)?`, "i"),
+    // "name.com", "name (dot) com", "name dot com". a plain dot must touch both sides,
+    // so ordinary sentences like "the shop. me too" pass.
+    re: new RegExp(`\\b[a-z0-9-]{2,}(?:\\.|\\s*[(\\[]dot[)\\]]\\s*|\\s+dot\\s+)(?:${TLDS})\\b`, "i"),
     why: "links aren't allowed",
   },
   {
-    re: /[a-z0-9._%+-]+\s*(?:@|\(at\)|\[at\]|\sat\s)\s*[a-z0-9-]+\s*(?:\.|\(dot\)|\sdot\s)\s*[a-z]{2,}/i,
+    re: /[a-z0-9._%+-]+\s*(?:@|[(\[]at[)\]])\s*[a-z0-9-]+(?:\.|\s*[(\[]dot[)\]]\s*|\s+dot\s+)[a-z]{2,}/i,
     why: "emails aren't allowed",
   },
   { re: /(?:^|[^a-z0-9_])@[a-z0-9_][a-z0-9_.]{1,}/i, why: "@handles aren't allowed" },

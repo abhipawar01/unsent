@@ -1,5 +1,5 @@
 import { sql } from "@/db";
-import { deviceHash, fail, json, rateLimit, SLOW_DOWN } from "@/lib/server";
+import { deviceHash, fail, iso, json, rateLimit, SLOW_DOWN } from "@/lib/server";
 
 type Row = { id: string; body: string; to_label: string | null; country: string | null; created_at: string };
 
@@ -37,5 +37,5 @@ export async function POST(req: Request) {
 }
 
 function shape(r: Row) {
-  return { id: r.id, body: r.body, to: r.to_label, country: r.country, createdAt: r.created_at };
+  return { id: r.id, body: r.body, to: r.to_label, country: r.country, createdAt: iso(r.created_at) };
 }

@@ -35,7 +35,7 @@ export function country(req: Request): string | null {
 
 const BUCKETS = {
   write: { limit: 6, windowMs: 60 * 60 * 1000 },
-  claim: { limit: 30, windowMs: 60 * 60 * 1000 },
+  claim: { limit: 60, windowMs: 60 * 60 * 1000 },
   reply: { limit: 20, windowMs: 60 * 60 * 1000 },
   report: { limit: 20, windowMs: 60 * 60 * 1000 },
   mine: { limit: 120, windowMs: 60 * 60 * 1000 },
@@ -59,3 +59,8 @@ export async function rateLimit(req: Request, bucket: keyof typeof BUCKETS): Pro
 }
 
 export const SLOW_DOWN = "slow down a little. try again in a while.";
+
+/** postgres gives "2026-01-01 10:00:00.123+00", which safari can't parse. */
+export function iso(ts: string | Date | null): string | null {
+  return ts ? new Date(ts).toISOString() : null;
+}

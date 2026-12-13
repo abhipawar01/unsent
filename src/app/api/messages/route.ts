@@ -1,6 +1,6 @@
 import { sql } from "@/db";
 import { checkText, checkTo, LIMITS } from "@/lib/moderation";
-import { country, deviceHash, fail, json, rateLimit, SLOW_DOWN } from "@/lib/server";
+import { country, deviceHash, fail, iso, json, rateLimit, SLOW_DOWN } from "@/lib/server";
 
 // leave your own unsent message in the queue.
 export async function POST(req: Request) {
@@ -22,5 +22,5 @@ export async function POST(req: Request) {
   `) as { id: string; body: string; to_label: string | null; created_at: string }[];
 
   const r = rows[0];
-  return json({ id: r.id, body: r.body, to: r.to_label, createdAt: r.created_at });
+  return json({ id: r.id, body: r.body, to: r.to_label, createdAt: iso(r.created_at) });
 }
