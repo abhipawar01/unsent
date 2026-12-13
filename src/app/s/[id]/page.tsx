@@ -24,11 +24,11 @@ export default async function SharedPage({ params }: PageProps<"/s/[id]">) {
 
   return (
     <div className="rise m-auto flex w-full flex-col items-center pb-16 text-center">
-      <p className="text-sm text-soft">
+      <p className="font-hand text-xl leading-snug text-pencil">
         someone left a message they never sent{shared.to ? ` to ${shared.to}` : ""}.
         <br />a stranger wrote back:
       </p>
-      <blockquote className="mt-8 rounded-2xl border border-line bg-card px-7 py-10 font-serif text-2xl leading-snug text-ink shadow-[0_1px_0_#ebe6dd,0_16px_40px_-24px_rgba(45,42,38,0.3)]">
+      <blockquote className="tape relative mt-8 rotate-[-0.8deg] rounded-[3px] border border-[#eadfc4] bg-[#fbf3dc] px-7 py-10 font-hand text-[1.8rem] leading-snug text-ink shadow-[0_16px_36px_-22px_rgba(60,45,25,0.5)]">
         “{shared.reply}”
       </blockquote>
       <Link href="/" className={`${btn} mt-10`}>

@@ -47,15 +47,18 @@ function Write() {
       }}
     >
       <div>
-        {afterReply ? <p className="mb-2 text-sm text-soft">your kind line is on its way.</p> : null}
-        <h1 className="font-serif text-2xl text-ink">
+        {afterReply ? <p className="mb-1 font-hand text-lg text-post">your kind line is on its way ♥</p> : null}
+        <h1 className="font-hand text-3xl font-bold leading-tight text-ink">
           {afterReply ? "now, yours." : "the message you never sent."}
         </h1>
-        <p className="mt-2 text-sm text-soft">one stranger will read it, once.</p>
+        <p className="mt-1 text-sm text-pencil">say it here. one stranger will read it, once.</p>
       </div>
 
-      <div className="rounded-2xl border border-line bg-card px-5 py-4 focus-within:border-faint">
-        <label className="flex items-baseline gap-2 border-b border-line pb-3 font-serif italic text-soft">
+      <div
+        className="sheet tape tilt-l py-5 pl-12 pr-5 transition focus-within:border-faint"
+        style={{ ["--rule-offset" as string]: "1.25rem" }}
+      >
+        <label className="flex h-[var(--rule)] items-center gap-2 font-hand text-xl text-pencil">
           to:
           <input
             value={to}
@@ -63,7 +66,7 @@ function Write() {
             maxLength={LIMITS.to}
             placeholder="mom, my ex, my old friend…"
             aria-label="to (optional)"
-            className="w-full bg-transparent font-serif text-lg not-italic text-ink outline-none placeholder:italic placeholder:text-faint"
+            className="w-full bg-transparent font-hand text-xl text-ink outline-none placeholder:text-faint"
           />
         </label>
         <textarea
@@ -73,19 +76,19 @@ function Write() {
           placeholder="i never told you…"
           aria-label="your unsent message"
           autoFocus
-          className="letter mt-3 w-full resize-none bg-transparent outline-none placeholder:text-faint"
+          className="letter block w-full resize-none bg-transparent outline-none placeholder:font-hand placeholder:text-faint"
         />
-        <div className="flex items-center justify-between text-xs text-faint">
-          <span>no full names, links or handles.</span>
+        <div className="flex h-[var(--rule)] items-center justify-between gap-3 text-xs text-faint">
+          <span>no names, links, handles or numbers.</span>
           <Counter value={body} max={LIMITS.message} />
         </div>
       </div>
 
-      {error ? <p className="text-sm text-warm">{error}</p> : null}
+      {error ? <p className="font-hand text-lg text-post">{error}</p> : null}
 
       <div className="flex justify-end">
         <button className={btn} disabled={sending || !body.trim() || tooLong}>
-          {sending ? "letting go…" : "let it go"}
+          {sending ? "sealing…" : "seal it & let it go"}
         </button>
       </div>
     </form>

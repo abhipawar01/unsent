@@ -31,12 +31,12 @@ export default function MinePage() {
       .catch(() => setOffline(true));
   }, []);
 
-  if (list === null) return <p className="breathe m-auto pb-16 font-serif text-lg italic text-soft">opening…</p>;
+  if (list === null) return <p className="breathe m-auto pb-16 font-hand text-2xl text-pencil">opening…</p>;
 
   if (list.length === 0)
     return (
       <div className="rise m-auto pb-16 text-center">
-        <p className="font-serif text-2xl text-ink">nothing here yet.</p>
+        <p className="font-hand text-3xl font-bold text-ink">nothing here yet.</p>
         <p className="mt-3 text-sm text-soft">the messages you leave stay on this device.</p>
         <Link href="/write" className={`${btn} mt-8`}>
           write your first unsent
@@ -47,7 +47,7 @@ export default function MinePage() {
   return (
     <div className="flex flex-col gap-6 pb-8 pt-2">
       <div>
-        <h1 className="font-serif text-2xl text-ink">your unsent.</h1>
+        <h1 className="font-hand text-3xl font-bold text-ink">your unsent.</h1>
         <p className="mt-1 text-xs text-faint">
           kept only on this device. no account.{offline ? " couldn't refresh right now." : ""}
         </p>
@@ -56,14 +56,15 @@ export default function MinePage() {
       {list.map((m) => (
         <section key={m.id} className="flex flex-col gap-3">
           <Letter
+            tilt={list.indexOf(m) % 2 ? "r" : "l"}
             to={m.to}
             body={m.body}
             meta={`${new Date(m.createdAt).toLocaleDateString(undefined, { month: "short", day: "numeric" }).toLowerCase()} · ${STATUS[m.status ?? "open"]}`}
           />
           {m.reply ? (
-            <div className="rise ml-6 rounded-2xl border border-line bg-[#f8f4ec] px-5 py-4">
-              <p className="text-xs text-soft">a stranger wrote back:</p>
-              <p className="mt-2 font-serif text-lg leading-snug text-ink">{m.reply.body}</p>
+            <div className="rise relative ml-8 -mt-1 rotate-[0.8deg] rounded-[3px] border border-[#eadfc4] bg-[#fbf3dc] px-5 py-4 shadow-[0_12px_26px_-18px_rgba(60,45,25,0.45)]">
+              <p className="font-hand text-base text-post">a stranger wrote back ♥</p>
+              <p className="mt-1 font-hand text-[1.45rem] leading-snug text-ink">{m.reply.body}</p>
               <div className="mt-4 flex items-center justify-between">
                 <button
                   className="text-xs text-soft underline-offset-4 hover:text-ink hover:underline"

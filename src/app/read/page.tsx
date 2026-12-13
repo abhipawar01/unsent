@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { api, countryName } from "@/lib/client";
 import { LIMITS } from "@/lib/moderation";
 import { btn, btnGhost, Counter, Letter, ReportButton } from "@/components/ui";
+import { Envelope } from "@/components/art";
 
 type Msg = { id: string; body: string; to: string | null; country: string | null };
 type State =
@@ -37,12 +38,12 @@ export default function ReadPage() {
   }, [claim]);
 
   if (state.kind === "loading")
-    return <p className="breathe m-auto pb-16 font-serif text-lg italic text-soft">unfolding…</p>;
+    return <p className="breathe m-auto pb-16 font-hand text-2xl text-pencil">unfolding…</p>;
 
   if (state.kind === "error")
     return (
       <div className="m-auto pb-16 text-center">
-        <p className="font-serif text-lg text-ink">{state.error}</p>
+        <p className="font-hand text-2xl text-ink">{state.error}</p>
         <button className={`${btnGhost} mt-6`} onClick={claim}>
           try again
         </button>
@@ -51,14 +52,15 @@ export default function ReadPage() {
 
   if (state.kind === "empty")
     return (
-      <div className="rise m-auto pb-16 text-center">
-        <p className="font-serif text-2xl text-ink">it&apos;s quiet right now.</p>
-        <p className="breathe mt-4 text-sm text-soft">waiting for the next stranger.</p>
+      <div className="rise m-auto pb-10 text-center">
+        <Envelope stamped={false} className="mx-auto w-40 opacity-50" />
+        <p className="mt-6 font-hand text-3xl font-bold text-ink">it&apos;s quiet right now.</p>
+        <p className="breathe mt-2 text-sm text-pencil">waiting for the next stranger.</p>
         <div className="mt-10 flex flex-col items-center gap-3">
           <Link href="/write" className={btn}>
             leave one while you wait
           </Link>
-          <button className="text-xs text-faint hover:text-soft" onClick={claim}>
+          <button className="font-hand text-lg text-pencil hover:text-ink" onClick={claim}>
             check again
           </button>
         </div>
@@ -83,7 +85,7 @@ export default function ReadPage() {
 
   return (
     <div className="flex flex-col gap-8 pb-8 pt-2">
-      <p className="text-center text-xs text-faint">only you will ever read this.</p>
+      <p className="text-center font-hand text-lg text-pencil">only you will ever read this.</p>
       <Letter
         to={m.to}
         body={m.body}
@@ -99,25 +101,25 @@ export default function ReadPage() {
           if (!sending && reply.trim() && !tooLong) send();
         }}
       >
-        <label htmlFor="reply" className="font-serif text-lg italic text-ink">
+        <label htmlFor="reply" className="font-hand text-2xl font-bold text-ink">
           leave them one kind line.
         </label>
-        <div className="rounded-2xl border border-line bg-card px-4 py-3 focus-within:border-faint">
+        <div className="sheet pb-1 pl-12 pr-5 pt-4 transition focus-within:border-faint" style={{ ["--rule-offset" as string]: "1rem" }}>
           <textarea
             id="reply"
             rows={3}
             value={reply}
             onChange={(e) => setReply(e.target.value)}
             placeholder="i hope…"
-            className="letter w-full resize-none bg-transparent text-lg outline-none placeholder:text-faint"
+            className="letter block w-full resize-none bg-transparent outline-none placeholder:font-hand placeholder:text-faint"
           />
-          <div className="flex justify-end">
+          <div className="flex h-[var(--rule)] items-center justify-end">
             <Counter value={reply} max={LIMITS.reply} />
           </div>
         </div>
-        {error ? <p className="text-sm text-warm">{error}</p> : null}
+        {error ? <p className="font-hand text-lg text-post">{error}</p> : null}
         <div className="flex items-center justify-between">
-          <Link href="/write" className="text-xs text-faint hover:text-soft">
+          <Link href="/write" className="font-hand text-lg text-pencil hover:text-ink">
             let it be
           </Link>
           <button className={btn} disabled={sending || !reply.trim() || tooLong}>

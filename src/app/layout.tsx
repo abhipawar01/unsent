@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Inter, Kalam, Newsreader } from "next/font/google";
 import Link from "next/link";
+import { Mark } from "@/components/art";
+import { HeaderCount } from "@/components/stats";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -8,17 +10,19 @@ const newsreader = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
 });
-
+const kalam = Kalam({ variable: "--font-kalam", subsets: ["latin"], weight: ["300", "400", "700"] });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+const siteUrl =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "unsent",
-  description: "the message you never sent. a stranger reads it and sends back one kind line.",
+  title: "unsent · the message you never sent",
+  description: "write the message you never sent. one stranger reads it, once, and sends back one kind line.",
   openGraph: {
     title: "unsent",
     description: "someone left a message they never sent. tap to read.",
@@ -40,20 +44,29 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${inter.variable} h-full antialiased`}>
+    <html lang="en" className={`${newsreader.variable} ${kalam.variable} ${inter.variable} h-full antialiased`}>
       <body className="min-h-full font-sans">
         <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col px-6">
-          <header className="flex items-center justify-between py-6 text-sm text-soft">
-            <Link href="/" className="font-serif text-lg italic text-ink">
-              unsent
+          <header className="flex items-center justify-between py-5">
+            <Link href="/" className="flex items-center gap-2 text-ink">
+              <Mark className="h-5 w-7" />
+              <span className="font-hand text-2xl font-bold leading-none">unsent</span>
             </Link>
-            <Link href="/mine" className="hover:text-ink">
-              your unsent
-            </Link>
+            <div className="flex items-center gap-4">
+              <HeaderCount />
+              <Link
+                href="/mine"
+                className="font-hand text-lg text-pencil underline decoration-rule decoration-2 underline-offset-4 hover:text-ink hover:decoration-post"
+              >
+                yours
+              </Link>
+            </div>
           </header>
           <main className="flex flex-1 flex-col">{children}</main>
-          <footer className="py-8 text-center text-xs text-faint">
-            no accounts. no names. just kindness.
+          <footer className="py-8 text-center text-xs leading-relaxed text-faint">
+            be gentle. a real person reads every message.
+            <br />
+            no accounts · no names · only your country is shown
           </footer>
         </div>
       </body>

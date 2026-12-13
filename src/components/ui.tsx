@@ -10,9 +10,9 @@ export function Counter({ value, max }: { value: string; max: number }) {
   return (
     <span
       aria-live="polite"
-      className={`tabular-nums text-xs ${left < 0 ? "text-warm font-medium" : left <= 20 ? "text-warm" : "text-faint"}`}
+      className={`tabular-nums text-xs ${left < 0 ? "text-post font-medium" : left <= 20 ? "text-post" : "text-faint"}`}
     >
-      {left}
+      {[...value].length}/{max}
     </span>
   );
 }
@@ -71,23 +71,30 @@ export function Letter({
   body,
   meta,
   footer,
+  tilt = "l",
 }: {
   to?: string | null;
   body: string;
   meta?: string | null;
   footer?: React.ReactNode;
+  tilt?: "l" | "r" | "none";
 }) {
   return (
-    <article className="rise rounded-2xl border border-line bg-card px-6 py-7 shadow-[0_1px_0_#ebe6dd,0_12px_32px_-20px_rgba(45,42,38,0.25)]">
-      {to ? <p className="mb-3 font-serif text-base italic text-soft">to: {to}</p> : null}
-      <p className="letter text-ink">{body}</p>
-      {meta || footer ? (
-        <div className="mt-6 flex items-center justify-between gap-3 text-xs text-faint">
-          <span>{meta}</span>
-          {footer}
-        </div>
-      ) : null}
-    </article>
+    <div className="rise">
+      <article
+        className={`sheet tape py-6 pl-12 pr-6 ${tilt === "l" ? "tilt-l" : tilt === "r" ? "tilt-r" : ""}`}
+        style={{ ["--rule-offset" as string]: "1.5rem" }}
+      >
+        {to ? <p className="font-hand text-xl leading-[var(--rule)] text-pencil">to: {to},</p> : null}
+        <p className="letter text-ink">{body}</p>
+        {meta || footer ? (
+          <div className="mt-4 flex items-center justify-between gap-3 text-xs text-faint">
+            <span className="font-hand text-base text-pencil">{meta}</span>
+            {footer}
+          </div>
+        ) : null}
+      </article>
+    </div>
   );
 }
 

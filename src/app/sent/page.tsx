@@ -1,26 +1,36 @@
 "use client";
 
 import Link from "next/link";
-import { btn, btnGhost, shareOnX } from "@/components/ui";
+import { Envelope, Scribble } from "@/components/art";
+import { shareOnX } from "@/components/ui";
+import { btn, btnGhost } from "@/lib/styles";
 
 export default function SentPage() {
   return (
-    <div className="rise m-auto flex flex-col items-center pb-16 text-center">
-      <p className="font-serif text-5xl italic text-ink">sent.</p>
-      <p className="mt-6 text-sm leading-relaxed text-soft">
+    <div className="m-auto flex w-full flex-col items-center pb-10 text-center">
+      <div className="flex h-36 w-full items-start justify-center pt-4">
+        <Envelope className="flyaway w-44" />
+      </div>
+
+      <p className="rise relative font-hand text-6xl font-bold text-ink" style={{ animationDelay: "0.5s" }}>
+        sent.
+        <Scribble className="absolute -bottom-1 left-0 h-3 w-full" />
+      </p>
+      <p className="rise mt-5 text-sm leading-relaxed text-pencil" style={{ animationDelay: "0.7s" }}>
         somewhere, a stranger will read it.
         <br />
         come back later for their kind line.
       </p>
-      <div className="mt-10 flex flex-col items-center gap-3">
+
+      <div className="rise mt-9 flex flex-col items-center gap-3" style={{ animationDelay: "0.9s" }}>
         <Link href="/mine" className={btn}>
-          your unsent
+          see yours
         </Link>
         <Link href="/read" className={btnGhost}>
           read another
         </Link>
         <button
-          className="mt-4 text-xs text-faint underline-offset-4 hover:text-soft hover:underline"
+          className="mt-3 font-hand text-lg text-pencil underline decoration-rule decoration-2 underline-offset-4 hover:text-ink hover:decoration-post"
           onClick={() =>
             shareOnX("i finally wrote the message i never sent. a stranger will read it.", window.location.origin)
           }

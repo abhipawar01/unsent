@@ -11,5 +11,6 @@ export default async function Image({ params }: { params: Promise<{ id: string }
   return ogCard({
     label: shared?.to ? `to: ${shared.to} · a stranger wrote back` : "a stranger wrote back",
     line: shared ? `“${shared.reply}”` : "someone left a message they never sent.",
+    note: Boolean(shared),
   });
 }
