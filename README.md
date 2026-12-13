@@ -2,7 +2,7 @@
 
 the message you never sent. one stranger reads it, once, and sends back one kind line.
 
-live: https://unsent-virid.vercel.app
+live: https://unsent-virid.vercel.app · deploys from `main` on push
 
 ## how it works
 
